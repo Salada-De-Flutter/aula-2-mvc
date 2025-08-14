@@ -10,13 +10,35 @@ class Database:
         self.port = port
        
     def criar_database_se_nao_existir(self):
+        conn = self.connect()
+        if conn is None:
+            return
+
         try:
             # conecta ao BD
             conn = psycopg2.connect(
                 dbname=self.dbname,
-              
+                user=self.user,
+                password=self.password,
+                host=self.host,
+                port=self.port
             )
             
         except Exception as e:
             print(f"Erro ao criar o banco de dados: {e}")
-    
+
+
+    def connect(self):
+        self.criar_database_se_nao_existir
+        try:
+            conn = psycopg2.connect(
+                dbname=self.dbname,
+                user=self.user,
+                password=self.password,
+                host=self.host,
+                port=self.port
+            )
+            return conn
+        except Exception as e:
+            print(f"Erro ao conectar ao banco de dados: {e}")
+            return None

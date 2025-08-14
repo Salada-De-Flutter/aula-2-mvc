@@ -6,9 +6,8 @@ try:
         user="postgres",
         password="geleira@1",
         host="127.0.0.1",
-        port="5433"
+        port="5432"
     )
     print("Conexão bem-sucedida!")
 except psycopg2.Error as e:
-    print("Erro ao conectar ao banco de dados:\n")
-    print(e)
+    print(f"Erro ao conectar ao banco de dados: {e}")
